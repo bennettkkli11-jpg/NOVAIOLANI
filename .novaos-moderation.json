@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "blk_a50d23ec7c0c",
+      "type": "hard_block",
+      "targetClientId": "usr_91312f1aaeeb",
+      "targetUsername": null,
+      "targetIp": null,
+      "matchIp": false,
+      "durationMode": "indefinite",
+      "durationMinutes": null,
+      "reason": "Final verify",
+      "issuedBy": "Administrator",
+      "createdAt": 1796322598843,
+      "expiresAt": null,
+      "revokedAt": 1796322599802,
+      "revokedBy": "Administrator",
+      "forcedHandle": null,
+      "resolvedAt": null,
+      "blockedApps": [],
+      "blockedCapabilities": []
+    },
+    {
+      "id": "blk_9dd97ba5f980",
+      "type": "hard_block",
+      "targetClientId": "usr_b91d7a26c73a",
+      "targetUsername": null,
+      "targetIp": null,
+      "matchIp": false,
+      "durationMode": "indefinite",
+      "durationMinutes": null,
+      "reason": "Diag block",
+      "issuedBy": "Administrator",
+      "createdAt": 1796322399198,
+      "expiresAt": null,
+      "revokedAt": 1796322400302,
+      "revokedBy": "Administrator",
+      "forcedHandle": null,
+      "resolvedAt": null,
+      "blockedApps": [],
+      "blockedCapabilities": []
+    }
+  ],
+  "usernameRules": [],
+  "unblockRequests": [],
+  "adminGrants": [],
+  "bureaucratTokens": [],
+  "deletedAccounts": [
+    "usr_smoke_test_1",
+    "usr_live_verify_1796151931297"
+  ]
+}

@@ -1,0 +1,1386 @@
+{
+  "version": 1,
+  "lastMidnightGuestPurgeDay": "2026-12-06",
+  "records": [
+    {
+      "clientId": "usr_74ab52f3c103",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1796599605267
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1796591472739
+        }
+      ],
+      "ipAddress": "72.235.173.94",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796591472739,
+      "lastSeenAt": 1796599605267,
+      "visitCount": 104
+    },
+    {
+      "clientId": "usr_9225656d7013",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1796594938380
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1796594563805
+        }
+      ],
+      "ipAddress": "72.235.173.94",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796594563805,
+      "lastSeenAt": 1796594938380,
+      "visitCount": 56
+    },
+    {
+      "clientId": "usr_b25a4d70e1b0",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796457288877
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796457288877
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796457288797,
+      "lastSeenAt": 1796457288877,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_19ea17abbe66",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796457268474
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796457268474
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796457268443,
+      "lastSeenAt": 1796457268474,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_72a44839cb36",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796457241826
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796457241826
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796457241748,
+      "lastSeenAt": 1796457241826,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_9aa12649150a",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1796457230252
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1796457160119
+        }
+      ],
+      "ipAddress": "72.235.173.94",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796457160119,
+      "lastSeenAt": 1796457230252,
+      "visitCount": 6
+    },
+    {
+      "clientId": "usr_7963d562b3c6",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796457214525
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796457214525
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796457214486,
+      "lastSeenAt": 1796457214525,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_6bbf40954acc",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796457128450
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796457128450
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796457128386,
+      "lastSeenAt": 1796457128450,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_555986b42cb9",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796457103309
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796457103309
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796457103246,
+      "lastSeenAt": 1796457103309,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_5850a77e2451",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1796457096918
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1796454715683
+        }
+      ],
+      "ipAddress": "72.235.173.94",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "allowed",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796454715683,
+      "lastSeenAt": 1796457096918,
+      "visitCount": 65
+    },
+    {
+      "clientId": "usr_91312f1aaeeb",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796322608923
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796322597565
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": true,
+      "isGuest": false,
+      "firstSeenAt": 1796322597421,
+      "lastSeenAt": 1796322608923,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_b7c0e54c8e64",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796322531810
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796322531810
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796322531762,
+      "lastSeenAt": 1796322531810,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_0de8072759de",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796322442901
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796322442901
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796322442815,
+      "lastSeenAt": 1796322442901,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_b91d7a26c73a",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796322398086
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796322398086
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796322398008,
+      "lastSeenAt": 1796322398086,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_a9cf30c4caf6",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796322362017
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796322362017
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796322361894,
+      "lastSeenAt": 1796322362017,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_49f7a4040b31",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796322329891
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796322329891
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796322329823,
+      "lastSeenAt": 1796322329891,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_c70c29e2c9d2",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796322286202
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796322286202
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796322286095,
+      "lastSeenAt": 1796322286202,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_470718e0ed62",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796322231379
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796322222495
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": true,
+      "isGuest": false,
+      "firstSeenAt": 1796322222381,
+      "lastSeenAt": 1796322231379,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_278390282d93",
+      "username": "AdminDiag2",
+      "emails": [],
+      "location": null,
+      "locationHistory": [],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "",
+      "language": "",
+      "platform": "",
+      "screenResolution": "",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": true,
+      "isGuest": false,
+      "firstSeenAt": 1796322109126,
+      "lastSeenAt": 1796322109126,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_a912f4689113",
+      "username": "AdminDiag2",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "timezone",
+        "updatedAt": 1796322105957
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1796322105957
+        },
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796322105687
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "allowed",
+      "locationConsent": "pending",
+      "isAdmin": true,
+      "isGuest": false,
+      "firstSeenAt": 1796322105616,
+      "lastSeenAt": 1796322106424,
+      "visitCount": 2
+    },
+    {
+      "clientId": "usr_e487f7e6f1bf",
+      "username": "DiagUser1",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "timezone",
+        "updatedAt": 1796322072309
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1796322070915
+        },
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796322070376
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "allowed",
+      "locationConsent": "denied",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796322070201,
+      "lastSeenAt": 1796322072309,
+      "visitCount": 2
+    },
+    {
+      "clientId": "usr_26cbbc2b46ec",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "United States",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "UTC",
+        "source": "ip_header",
+        "updatedAt": 1796315314278
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "United States",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "ip_header",
+          "recordedAt": 1796315314278
+        }
+      ],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "language": "en-US",
+      "platform": "Linux x86_64",
+      "screenResolution": "800x600",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796315314225,
+      "lastSeenAt": 1796315314278,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_c661d3f50db3",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1796315271529
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1796314306573
+        }
+      ],
+      "ipAddress": "72.235.173.94",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796314306573,
+      "lastSeenAt": 1796315271529,
+      "visitCount": 17
+    },
+    {
+      "clientId": "usr_f889ee97d8ee",
+      "username": "Alexchen",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1796165662933
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1796165631012
+        }
+      ],
+      "ipAddress": "204.130.130.152",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "allowed",
+      "locationConsent": "allowed",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796165630973,
+      "lastSeenAt": 1796165662933,
+      "visitCount": 3
+    },
+    {
+      "clientId": "usr_logout_verify_99",
+      "username": "LogoutVerifyUser",
+      "emails": [],
+      "location": null,
+      "locationHistory": [],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "curl/7.88.1",
+      "language": "",
+      "platform": "",
+      "screenResolution": "",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796105180529,
+      "lastSeenAt": 1796105180529,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_9bc11f484ad9",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1796105169711
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1796104474091
+        }
+      ],
+      "ipAddress": "72.235.173.94",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "allowed",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796104474091,
+      "lastSeenAt": 1796105169711,
+      "visitCount": 11
+    },
+    {
+      "clientId": "usr_smoke_test_2",
+      "username": "UserToLogout",
+      "emails": [],
+      "location": null,
+      "locationHistory": [],
+      "ipAddress": "127.0.0.1",
+      "userAgent": "curl/7.88.1",
+      "language": "",
+      "platform": "",
+      "screenResolution": "",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1796105103550,
+      "lastSeenAt": 1796105103550,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_d512b05e9c67",
+      "username": "Alexchen",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1795986428140
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1795985770687
+        }
+      ],
+      "ipAddress": "72.235.173.94",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "allowed",
+      "locationConsent": "allowed",
+      "isAdmin": true,
+      "isGuest": false,
+      "firstSeenAt": 1795985770687,
+      "lastSeenAt": 1795986428140,
+      "visitCount": 20
+    },
+    {
+      "clientId": "usr_4aa0c97aeb8e",
+      "username": "Aaeew",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1795657437567
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1795655918163
+        }
+      ],
+      "ipAddress": "204.130.130.147",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "allowed",
+      "locationConsent": "allowed",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1795655918162,
+      "lastSeenAt": 1795657437567,
+      "visitCount": 14
+    },
+    {
+      "clientId": "name:aaeew",
+      "username": "Aaeew",
+      "emails": [],
+      "location": null,
+      "locationHistory": [],
+      "ipAddress": "204.130.130.147",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "",
+      "platform": "",
+      "screenResolution": "",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1795655917988,
+      "lastSeenAt": 1795655917988,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_mwwthb1e_gpsc4yru",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1795654442959
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1795653560694
+        }
+      ],
+      "ipAddress": "204.130.130.147",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "allowed",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1795653560694,
+      "lastSeenAt": 1795654442959,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_mwwqcy77_6b2sz16h",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1795648016683
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1795647836817
+        }
+      ],
+      "ipAddress": "204.130.130.147",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1795647836817,
+      "lastSeenAt": 1795648016683,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_mwvgwh3l_bgozz7f2",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1795571505744
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1795571485431
+        }
+      ],
+      "ipAddress": "204.130.130.151",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "declined",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1795571485431,
+      "lastSeenAt": 1795571505744,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_3e0a8e816eb9",
+      "username": "Fadsklaes",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1795056418395
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1795049396346
+        }
+      ],
+      "ipAddress": "204.130.130.156",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "allowed",
+      "locationConsent": "allowed",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1795049393873,
+      "lastSeenAt": 1795056418395,
+      "visitCount": 17
+    },
+    {
+      "clientId": "name:fadsklaes",
+      "username": "Fadsklaes",
+      "emails": [],
+      "location": null,
+      "locationHistory": [],
+      "ipAddress": "204.130.130.156",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "",
+      "platform": "",
+      "screenResolution": "",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1795049393677,
+      "lastSeenAt": 1795049393677,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_dc681945af4c",
+      "username": "Alex_chen",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1794981262997
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1794977922566
+        }
+      ],
+      "ipAddress": "72.235.173.94",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "allowed",
+      "locationConsent": "denied",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1794977917490,
+      "lastSeenAt": 1794981262997,
+      "visitCount": 41
+    },
+    {
+      "clientId": "name:alex_chen",
+      "username": "Alex_chen",
+      "emails": [],
+      "location": null,
+      "locationHistory": [],
+      "ipAddress": "72.235.173.94",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "",
+      "platform": "",
+      "screenResolution": "",
+      "cookiesConsent": "pending",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1794977917312,
+      "lastSeenAt": 1794977917312,
+      "visitCount": 1
+    },
+    {
+      "clientId": "usr_mwlnejd6_n7gp1b6q",
+      "username": "Anonymous",
+      "emails": [],
+      "location": {
+        "city": "Honolulu",
+        "region": "Hawaii",
+        "country": "US",
+        "lat": 21.3069,
+        "lon": -157.8583,
+        "accuracyMeters": null,
+        "timezone": "Pacific/Honolulu",
+        "source": "timezone",
+        "updatedAt": 1794977908646
+      },
+      "locationHistory": [
+        {
+          "city": "Honolulu",
+          "region": "Hawaii",
+          "country": "US",
+          "lat": 21.3069,
+          "lon": -157.8583,
+          "source": "timezone",
+          "recordedAt": 1794977770244
+        }
+      ],
+      "ipAddress": "72.235.173.94",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "language": "en-US",
+      "platform": "MacIntel",
+      "screenResolution": "820x1180",
+      "cookiesConsent": "allowed",
+      "locationConsent": "pending",
+      "isAdmin": false,
+      "isGuest": false,
+      "firstSeenAt": 1794977770244,
+      "lastSeenAt": 1794977908646,
+      "visitCount": 1
+    }
+  ]
+}

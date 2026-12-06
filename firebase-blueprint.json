@@ -1,0 +1,664 @@
+{
+  "entities": {
+    "SharedFile": {
+      "title": "SharedFile",
+      "description": "Metadata record for a cloud-stored anonymous file in Nova Share Vault (default 3-week retention, admin configurable; never stores creator/uploader names).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique file identifier."
+        },
+        "shareCode": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 16,
+          "pattern": "^NV-[A-Z0-9]+$",
+          "description": "Short share code (NV-XXXX)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "description": "Sanitized file name."
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Detected MIME type."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["archive", "document", "image", "media", "other"],
+          "description": "File category bucket."
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "Total file size in bytes (0 to 524288000)."
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex digest of file contents."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Optional anonymous file note."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["vault", "private"],
+          "description": "Vault visibility mode."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Authenticated Firebase UID or anon_<clientId> tag for global vault uploads."
+        },
+        "ownerTokenHash": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "SHA-256 hash of local browser owner token."
+        },
+        "hasPin": {
+          "type": "boolean",
+          "description": "Whether a download PIN is enabled."
+        },
+        "pinHash": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "SHA-256 hash of PIN or empty string when unlocked."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-update timestamp."
+        },
+        "createdAtMs": {
+          "type": "integer",
+          "description": "Client creation epoch milliseconds for ordering."
+        },
+        "expiresAtMs": {
+          "type": "integer",
+          "description": "Expiration epoch milliseconds (default 3 weeks / 504h; 0 means permanent)."
+        },
+        "downloadCount": {
+          "type": "integer",
+          "description": "Cumulative download counter."
+        },
+        "chunkCount": {
+          "type": "integer",
+          "description": "Total number of content chunks stored in subcollection."
+        },
+        "chunkSize": {
+          "type": "integer",
+          "description": "Raw binary chunk size in bytes (<= 589824)."
+        },
+        "zipTotalEntries": {
+          "type": "integer",
+          "description": "Number of entries if ZIP archive (0 otherwise)."
+        },
+        "zipUncompressedBytes": {
+          "type": "integer",
+          "description": "Total uncompressed size if ZIP archive (0 otherwise)."
+        },
+        "zipSummary": {
+          "type": "array",
+          "description": "Bounded list (<= 100 items) of encoded ZIP entry summaries."
+        }
+      },
+      "required": [
+        "id",
+        "shareCode",
+        "name",
+        "mimeType",
+        "category",
+        "sizeBytes",
+        "sha256",
+        "description",
+        "visibility",
+        "ownerUid",
+        "ownerTokenHash",
+        "hasPin",
+        "pinHash",
+        "createdAt",
+        "updatedAt",
+        "createdAtMs",
+        "expiresAtMs",
+        "downloadCount",
+        "chunkCount",
+        "chunkSize",
+        "zipTotalEntries",
+        "zipUncompressedBytes",
+        "zipSummary"
+      ]
+    },
+    "FileChunk": {
+      "title": "FileChunk",
+      "description": "Base64-encoded binary slice of a SharedFile (< 1 MiB per document).",
+      "type": "object",
+      "properties": {
+        "fileId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent SharedFile ID."
+        },
+        "index": {
+          "type": "integer",
+          "description": "Zero-based chunk index."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Authenticated Firebase UID matching parent SharedFile."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["vault", "private"],
+          "description": "Visibility matching parent SharedFile."
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "Raw binary length of this chunk in bytes."
+        },
+        "dataB64": {
+          "type": "string",
+          "maxLength": 820000,
+          "description": "Base64-encoded bytes for this chunk."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "fileId",
+        "index",
+        "ownerUid",
+        "visibility",
+        "sizeBytes",
+        "dataB64",
+        "createdAt"
+      ]
+    },
+    "VaultPolicy": {
+      "title": "VaultPolicy",
+      "description": "Admin-configurable Nova Share Vault retention policy (defaults to 504 hours / 3 weeks).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Policy document identifier (global)."
+        },
+        "retentionHours": {
+          "type": "integer",
+          "description": "Retention period in hours before auto-deletion (504 = 3 weeks default; 0 = never delete)."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Identifier of the admin who updated the policy."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        },
+        "updatedAtMs": {
+          "type": "integer",
+          "description": "Epoch milliseconds of update."
+        }
+      },
+      "required": ["id", "retentionHours", "updatedBy", "updatedAt", "updatedAtMs"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicit administrator privilege registry document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of administrator."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Granted role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server grant timestamp."
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "ConnectionTest": {
+      "title": "ConnectionTest",
+      "description": "Healthcheck read document at /test/connection.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "description": "Connectivity check marker."
+        }
+      },
+      "required": ["ok"]
+    },
+    "GeminiThread": {
+      "title": "GeminiThread",
+      "description": "Permanently saved Gemini AI thread with 4-character alphanumeric save code.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[A-Z0-9]{4}$",
+          "description": "4-character alphanumeric save code."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Thread title."
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Gemini model identifier."
+        },
+        "codeControlEnabled": {
+          "type": "boolean",
+          "description": "Whether code control tool execution was enabled."
+        },
+        "includeContext": {
+          "type": "boolean",
+          "description": "Whether server context was included."
+        },
+        "messagesJson": {
+          "type": "string",
+          "description": "JSON stringified array of messages."
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Creation timestamp epoch ms."
+        },
+        "updatedAt": {
+          "type": "integer",
+          "description": "Last update timestamp epoch ms."
+        }
+      },
+      "required": ["code", "title", "model", "codeControlEnabled", "includeContext", "messagesJson", "createdAt", "updatedAt"]
+    },
+    "GlobalUserLog": {
+      "title": "GlobalUserLog",
+      "description": "Global directory entry for every NovaOS user, recorded in Firestore immediately upon logon.",
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique sanitized client identifier."
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Authenticated Firebase UID or server_directory marker."
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Display username registered by the user."
+        },
+        "isGuest": {
+          "type": "boolean",
+          "description": "Whether session is running in guest mode."
+        },
+        "isAdmin": {
+          "type": "boolean",
+          "description": "Whether user holds administrator status."
+        },
+        "platform": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Client platform string."
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 48,
+          "description": "Browser language tag."
+        },
+        "firstSeenAtMs": {
+          "type": "integer",
+          "description": "First logon epoch milliseconds."
+        },
+        "lastSeenAtMs": {
+          "type": "integer",
+          "description": "Most recent logon epoch milliseconds."
+        },
+        "visitCount": {
+          "type": "integer",
+          "description": "Cumulative visit counter."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "clientId",
+        "ownerUid",
+        "username",
+        "isGuest",
+        "isAdmin",
+        "platform",
+        "language",
+        "firstSeenAtMs",
+        "lastSeenAtMs",
+        "visitCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ModerationBlock": {
+      "title": "ModerationBlock",
+      "description": "Persisted admin moderation block record (hard, soft, partial app/capability, username violation, or messaging block).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique block record identifier."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["hard_block", "soft_block", "partial_block", "username_violation", "messaging_block"],
+          "description": "Block enforcement mode."
+        },
+        "targetClientId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Target client identifier or empty string."
+        },
+        "targetUsername": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Target username or empty string."
+        },
+        "targetIp": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Target IP address or empty string."
+        },
+        "matchIp": {
+          "type": "boolean",
+          "description": "Whether to match by IP address across sessions."
+        },
+        "durationMode": {
+          "type": "string",
+          "enum": ["indefinite", "timed"],
+          "description": "Block expiration mode."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Duration in minutes for timed blocks (0 for indefinite)."
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 360,
+          "description": "Reason displayed to blocked user."
+        },
+        "issuedBy": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Issuing admin handle (redacted from non-admin clients)."
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Block creation epoch ms."
+        },
+        "expiresAt": {
+          "type": "integer",
+          "description": "Block expiration epoch ms (0 for indefinite)."
+        },
+        "revokedAt": {
+          "type": "integer",
+          "description": "Revocation epoch ms (0 if active)."
+        },
+        "revokedBy": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Admin who revoked the block."
+        },
+        "forcedHandle": {
+          "type": "string",
+          "maxLength": 48,
+          "description": "Forced temporary handle override."
+        },
+        "resolvedAt": {
+          "type": "integer",
+          "description": "Resolution epoch ms for username violations."
+        },
+        "blockedApps": {
+          "type": "array",
+          "description": "Bounded list (<= 50) of app IDs blocked under partial_block."
+        },
+        "blockedCapabilities": {
+          "type": "array",
+          "description": "Bounded list (<= 20) of capability keys blocked under partial_block."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last sync."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "targetClientId",
+        "targetUsername",
+        "targetIp",
+        "matchIp",
+        "durationMode",
+        "durationMinutes",
+        "reason",
+        "issuedBy",
+        "createdAt",
+        "expiresAt",
+        "revokedAt",
+        "revokedBy",
+        "forcedHandle",
+        "resolvedAt",
+        "blockedApps",
+        "blockedCapabilities",
+        "updatedAt"
+      ]
+    },
+    "WebTrafficLog": {
+      "title": "WebTrafficLog",
+      "description": "Admin-only web traffic event record sorted by day across all NovaOS browser engines (512-Bit E2EE, Chromium 155, CF CORS Proxy, Direct Iframe, YouTube, Proxy, Internal).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique traffic event identifier."
+        },
+        "timestampMs": {
+          "type": "integer",
+          "description": "Event epoch milliseconds."
+        },
+        "dayKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Local server date bucket (YYYY-MM-DD)."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Sanitized destination URL."
+        },
+        "hostname": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Extracted hostname."
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Extracted request path and query."
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "HTTP/WS method."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["e2ee", "chromium", "cf-proxy", "iframe", "proxy", "youtube", "internal"],
+          "description": "Browser engine mode."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["page", "search", "youtube", "form", "api", "asset", "websocket"],
+          "description": "Request classification."
+        },
+        "statusCode": {
+          "type": "integer",
+          "description": "HTTP/WS status code (0 to 999)."
+        },
+        "blocked": {
+          "type": "boolean",
+          "description": "Whether tracker/ad/policy blocker intercepted the request."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Sanitized page title or host summary."
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Attributable client identifier."
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Attributable username."
+        },
+        "ipAddress": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Client IP address."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server sync timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "timestampMs",
+        "dayKey",
+        "url",
+        "hostname",
+        "path",
+        "method",
+        "mode",
+        "kind",
+        "statusCode",
+        "blocked",
+        "title",
+        "clientId",
+        "username",
+        "ipAddress",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/shared_files/{fileId}": {
+      "schema": { "$ref": "#/entities/SharedFile" },
+      "description": "Cloud-persisted anonymous shared file metadata records (3-week default retention)."
+    },
+    "/shared_files/{fileId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/FileChunk" },
+      "description": "Binary data chunks belonging to a SharedFile."
+    },
+    "/vault_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/VaultPolicy" },
+      "description": "Admin-managed Nova Share retention settings."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator privilege registry."
+    },
+    "/gemini_threads/{code}": {
+      "schema": { "$ref": "#/entities/GeminiThread" },
+      "description": "Permanently saved Gemini AI threads."
+    },
+    "/global_users/{clientId}": {
+      "schema": { "$ref": "#/entities/GlobalUserLog" },
+      "description": "Global user logon directory synchronized immediately on logon."
+    },
+    "/moderation_blocks/{blockId}": {
+      "schema": { "$ref": "#/entities/ModerationBlock" },
+      "description": "Admin-only persisted moderation and partial block records."
+    },
+    "/web_traffic/{eventId}": {
+      "schema": { "$ref": "#/entities/WebTrafficLog" },
+      "description": "Admin-only persisted web traffic log entries sorted by day."
+    },
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/ConnectionTest" },
+      "description": "Firestore connectivity check target."
+    }
+  }
+}

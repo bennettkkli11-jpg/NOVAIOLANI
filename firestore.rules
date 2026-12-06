@@ -1,0 +1,574 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'bennettkkli11@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidSharedFile(data) {
+      return data.keys().hasAll([
+        'id',
+        'shareCode',
+        'name',
+        'mimeType',
+        'category',
+        'sizeBytes',
+        'sha256',
+        'description',
+        'visibility',
+        'ownerUid',
+        'ownerTokenHash',
+        'hasPin',
+        'pinHash',
+        'createdAt',
+        'updatedAt',
+        'createdAtMs',
+        'expiresAtMs',
+        'downloadCount',
+        'chunkCount',
+        'chunkSize',
+        'zipTotalEntries',
+        'zipUncompressedBytes',
+        'zipSummary'
+      ]) && data.keys().hasOnly([
+        'id',
+        'shareCode',
+        'name',
+        'mimeType',
+        'category',
+        'sizeBytes',
+        'sha256',
+        'description',
+        'visibility',
+        'ownerUid',
+        'ownerTokenHash',
+        'hasPin',
+        'pinHash',
+        'createdAt',
+        'updatedAt',
+        'createdAtMs',
+        'expiresAtMs',
+        'downloadCount',
+        'chunkCount',
+        'chunkSize',
+        'zipTotalEntries',
+        'zipUncompressedBytes',
+        'zipSummary'
+      ]) &&
+      isValidId(data.id) &&
+      data.shareCode is string && data.shareCode.size() >= 5 && data.shareCode.size() <= 16 && data.shareCode.matches('^NV-[A-Z0-9]+$') &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 180 &&
+      data.mimeType is string && data.mimeType.size() >= 3 && data.mimeType.size() <= 120 &&
+      data.category in ['archive', 'document', 'image', 'media', 'other'] &&
+      data.sizeBytes is int && data.sizeBytes >= 0 && data.sizeBytes <= 524288000 &&
+      data.sha256 is string && data.sha256.size() == 64 && data.sha256.matches('^[a-f0-9]{64}$') &&
+      data.description is string && data.description.size() <= 240 &&
+      data.visibility in ['vault', 'private'] &&
+      data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+      data.ownerTokenHash is string && data.ownerTokenHash.size() <= 128 &&
+      data.hasPin is bool &&
+      data.pinHash is string && data.pinHash.size() <= 128 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp &&
+      data.createdAtMs is int && data.createdAtMs >= 0 &&
+      data.expiresAtMs is int && data.expiresAtMs >= 0 &&
+      data.downloadCount is int && data.downloadCount >= 0 &&
+      data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 2000 &&
+      data.chunkSize is int && data.chunkSize >= 1 && data.chunkSize <= 589824 &&
+      data.zipTotalEntries is int && data.zipTotalEntries >= 0 &&
+      data.zipUncompressedBytes is int && data.zipUncompressedBytes >= 0 &&
+      data.zipSummary is list && data.zipSummary.size() <= 100 &&
+      (data.zipSummary.size() == 0 || (data.zipSummary[0] is string && data.zipSummary[0].size() <= 260));
+    }
+
+    function isValidFileChunk(data, fileId) {
+      return data.keys().hasAll([
+        'fileId',
+        'index',
+        'ownerUid',
+        'visibility',
+        'sizeBytes',
+        'dataB64',
+        'createdAt'
+      ]) && data.keys().hasOnly([
+        'fileId',
+        'index',
+        'ownerUid',
+        'visibility',
+        'sizeBytes',
+        'dataB64',
+        'createdAt'
+      ]) &&
+      data.fileId == fileId &&
+      isValidId(data.fileId) &&
+      data.index is int && data.index >= 0 && data.index < 2000 &&
+      data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+      data.visibility in ['vault', 'private'] &&
+      data.sizeBytes is int && data.sizeBytes >= 0 && data.sizeBytes <= 589824 &&
+      data.dataB64 is string && data.dataB64.size() <= 820000 &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidVaultPolicy(data, settingId) {
+      return data.keys().hasAll(['id', 'retentionHours', 'updatedBy', 'updatedAt', 'updatedAtMs']) &&
+        data.keys().hasOnly(['id', 'retentionHours', 'updatedBy', 'updatedAt', 'updatedAtMs']) &&
+        data.id == settingId &&
+        isValidId(data.id) &&
+        data.id.size() <= 64 &&
+        data.retentionHours is int &&
+        data.retentionHours >= 0 &&
+        data.retentionHours <= 87600 &&
+        data.updatedBy is string &&
+        data.updatedBy.size() >= 1 &&
+        data.updatedBy.size() <= 128 &&
+        data.updatedAt is timestamp &&
+        data.updatedAtMs is int &&
+        data.updatedAtMs >= 0;
+    }
+
+    function isValidAdminUser(data, userId) {
+      return data.keys().hasAll(['uid', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'role', 'createdAt']) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidGeminiThread(data, code) {
+      return data.keys().hasAll([
+        'code',
+        'title',
+        'model',
+        'codeControlEnabled',
+        'includeContext',
+        'messagesJson',
+        'createdAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'code',
+        'title',
+        'model',
+        'codeControlEnabled',
+        'includeContext',
+        'messagesJson',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.code == code &&
+      data.code is string && data.code.size() == 4 && data.code.matches('^[A-Z0-9]{4}$') &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 128 &&
+      data.model is string && data.model.size() >= 1 && data.model.size() <= 64 &&
+      data.codeControlEnabled is bool &&
+      data.includeContext is bool &&
+      data.messagesJson is string && data.messagesJson.size() <= 500000 &&
+      data.createdAt is int && data.createdAt >= 0 &&
+      data.updatedAt is int && data.updatedAt >= 0;
+    }
+
+    function isValidGlobalUserLog(data, clientId) {
+      return data.keys().hasAll([
+        'clientId',
+        'ownerUid',
+        'username',
+        'isGuest',
+        'isAdmin',
+        'platform',
+        'language',
+        'firstSeenAtMs',
+        'lastSeenAtMs',
+        'visitCount',
+        'createdAt',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'clientId',
+        'ownerUid',
+        'username',
+        'isGuest',
+        'isAdmin',
+        'platform',
+        'language',
+        'firstSeenAtMs',
+        'lastSeenAtMs',
+        'visitCount',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.clientId == clientId &&
+      isValidId(data.clientId) &&
+      data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+      data.username is string && data.username.size() >= 1 && data.username.size() <= 64 &&
+      data.isGuest is bool &&
+      data.isAdmin is bool &&
+      data.platform is string && data.platform.size() <= 64 &&
+      data.language is string && data.language.size() <= 48 &&
+      data.firstSeenAtMs is int && data.firstSeenAtMs >= 0 &&
+      data.lastSeenAtMs is int && data.lastSeenAtMs >= 0 &&
+      data.visitCount is int && data.visitCount >= 0 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidModerationBlock(data, blockId) {
+      return data.keys().hasAll([
+        'id',
+        'type',
+        'targetClientId',
+        'targetUsername',
+        'targetIp',
+        'matchIp',
+        'durationMode',
+        'durationMinutes',
+        'reason',
+        'issuedBy',
+        'createdAt',
+        'expiresAt',
+        'revokedAt',
+        'revokedBy',
+        'forcedHandle',
+        'resolvedAt',
+        'blockedApps',
+        'blockedCapabilities',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'id',
+        'type',
+        'targetClientId',
+        'targetUsername',
+        'targetIp',
+        'matchIp',
+        'durationMode',
+        'durationMinutes',
+        'reason',
+        'issuedBy',
+        'createdAt',
+        'expiresAt',
+        'revokedAt',
+        'revokedBy',
+        'forcedHandle',
+        'resolvedAt',
+        'blockedApps',
+        'blockedCapabilities',
+        'updatedAt'
+      ]) &&
+      data.id == blockId &&
+      isValidId(data.id) &&
+      data.type in ['hard_block', 'soft_block', 'partial_block', 'username_violation', 'messaging_block'] &&
+      data.targetClientId is string && data.targetClientId.size() <= 128 &&
+      data.targetUsername is string && data.targetUsername.size() <= 64 &&
+      data.targetIp is string && data.targetIp.size() <= 64 &&
+      data.matchIp is bool &&
+      data.durationMode in ['indefinite', 'timed'] &&
+      data.durationMinutes is int && data.durationMinutes >= 0 &&
+      data.reason is string && data.reason.size() <= 360 &&
+      data.issuedBy is string && data.issuedBy.size() <= 64 &&
+      data.createdAt is int && data.createdAt >= 0 &&
+      data.expiresAt is int && data.expiresAt >= 0 &&
+      data.revokedAt is int && data.revokedAt >= 0 &&
+      data.revokedBy is string && data.revokedBy.size() <= 64 &&
+      data.forcedHandle is string && data.forcedHandle.size() <= 48 &&
+      data.resolvedAt is int && data.resolvedAt >= 0 &&
+      data.blockedApps is list && data.blockedApps.size() <= 50 &&
+      (data.blockedApps.size() == 0 || (data.blockedApps[0] is string && data.blockedApps[0].size() <= 48)) &&
+      data.blockedCapabilities is list && data.blockedCapabilities.size() <= 20 &&
+      (data.blockedCapabilities.size() == 0 || (data.blockedCapabilities[0] is string && data.blockedCapabilities[0].size() <= 48)) &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidWebTrafficLog(data, eventId) {
+      return data.keys().hasAll([
+        'id',
+        'timestampMs',
+        'dayKey',
+        'url',
+        'hostname',
+        'path',
+        'method',
+        'mode',
+        'kind',
+        'statusCode',
+        'blocked',
+        'title',
+        'clientId',
+        'username',
+        'ipAddress',
+        'updatedAt'
+      ]) && data.keys().hasOnly([
+        'id',
+        'timestampMs',
+        'dayKey',
+        'url',
+        'hostname',
+        'path',
+        'method',
+        'mode',
+        'kind',
+        'statusCode',
+        'blocked',
+        'title',
+        'clientId',
+        'username',
+        'ipAddress',
+        'updatedAt'
+      ]) &&
+      data.id == eventId &&
+      isValidId(data.id) &&
+      data.timestampMs is int && data.timestampMs >= 0 &&
+      data.dayKey is string && data.dayKey.size() >= 10 && data.dayKey.size() <= 16 && data.dayKey.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+      data.url is string && data.url.size() >= 1 && data.url.size() <= 1024 &&
+      data.hostname is string && data.hostname.size() <= 200 &&
+      data.path is string && data.path.size() <= 512 &&
+      data.method is string && data.method.size() >= 1 && data.method.size() <= 16 &&
+      data.mode in ['e2ee', 'chromium', 'cf-proxy', 'iframe', 'proxy', 'youtube', 'internal'] &&
+      data.kind in ['page', 'search', 'youtube', 'form', 'api', 'asset', 'websocket'] &&
+      data.statusCode is int && data.statusCode >= 0 && data.statusCode <= 999 &&
+      data.blocked is bool &&
+      data.title is string && data.title.size() <= 160 &&
+      data.clientId is string && data.clientId.size() >= 1 && data.clientId.size() <= 128 &&
+      data.username is string && data.username.size() >= 1 && data.username.size() <= 64 &&
+      data.ipAddress is string && data.ipAddress.size() <= 64 &&
+      data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Startup healthcheck document (/test/connection)
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, create, update, delete: if false;
+    }
+
+    // Admin registry
+    match /admins/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(userId) && isValidAdminUser(incoming(), userId) && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // Permanently saved Gemini AI threads
+    match /gemini_threads/{code} {
+      allow get, list: if isVerifiedUser();
+      allow create, update: if isVerifiedUser() && isValidId(code) && code.size() == 4 && isValidGeminiThread(incoming(), code);
+      allow delete: if isVerifiedUser() && isValidId(code);
+    }
+
+    // Global user logon log (synced immediately on logon)
+    match /global_users/{clientId} {
+      allow get: if isVerifiedUser() && isValidId(clientId) && (
+        existing().ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        existing().ownerUid == request.auth.uid ||
+        request.auth.token.email == 'bennettkkli11@gmail.com'
+      );
+      allow create: if isVerifiedUser() &&
+        isValidId(clientId) &&
+        isValidGlobalUserLog(incoming(), clientId) &&
+        (incoming().ownerUid == request.auth.uid || isAdmin()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(clientId) &&
+        isValidGlobalUserLog(incoming(), clientId) &&
+        (existing().ownerUid == request.auth.uid || isAdmin()) &&
+        incoming().clientId == existing().clientId &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'username',
+          'isGuest',
+          'isAdmin',
+          'platform',
+          'language',
+          'lastSeenAtMs',
+          'visitCount',
+          'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(clientId) && (
+        existing().ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+    }
+
+    // Admin-configurable Nova Share Vault retention policy (default 504h / 3 weeks)
+    match /vault_settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+      allow create: if isAdmin() &&
+        isValidId(settingId) &&
+        isValidVaultPolicy(incoming(), settingId) &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(settingId) &&
+        isValidVaultPolicy(incoming(), settingId) &&
+        incoming().id == existing().id &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['retentionHours', 'updatedBy', 'updatedAt', 'updatedAtMs']);
+      allow delete: if false;
+    }
+
+    // Cloud-persisted anonymous files (global vault open to all users; auto-delete governed by expiresAtMs)
+    match /shared_files/{fileId} {
+      allow get: if isValidId(fileId) && (
+        existing().visibility == 'vault' ||
+        (isVerifiedUser() && (existing().ownerUid == request.auth.uid || isAdmin()))
+      );
+
+      allow list: if existing().visibility == 'vault' || (
+        isVerifiedUser() && existing().ownerUid == request.auth.uid
+      );
+
+      allow create: if isValidId(fileId) &&
+        isValidSharedFile(incoming()) &&
+        incoming().id == fileId &&
+        incoming().downloadCount == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          (isVerifiedUser() && incoming().ownerUid == request.auth.uid) ||
+          (
+            incoming().visibility == 'vault' &&
+            incoming().ownerUid.matches('^anon_[a-zA-Z0-9_\\-]{4,64}$') &&
+            incoming().ownerTokenHash.size() == 64
+          )
+        );
+
+      allow update: if isValidId(fileId) &&
+        isValidSharedFile(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().visibility == existing().visibility &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action: Increment download count (any global vault downloader or owner)
+          (
+            (existing().visibility == 'vault' || (isVerifiedUser() && existing().ownerUid == request.auth.uid)) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['downloadCount', 'updatedAt']) &&
+            incoming().downloadCount == existing().downloadCount + 1
+          ) ||
+          // Action: Signed-in owner edits note or retention
+          (
+            isVerifiedUser() &&
+            existing().ownerUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['description', 'expiresAtMs', 'updatedAt'])
+          ) ||
+          // Action: Admin override
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['description', 'expiresAtMs', 'downloadCount', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(fileId) && (
+        existing().ownerUid == request.auth.uid ||
+        isAdmin()
+      );
+
+      // Binary chunks subcollection (Master Gate via existsAfter/getAfter + get)
+      match /chunks/{chunkId} {
+        allow get: if isValidId(fileId) && isValidId(chunkId) && (
+          get(/databases/$(database)/documents/shared_files/$(fileId)).data.visibility == 'vault' ||
+          (isVerifiedUser() && (
+            get(/databases/$(database)/documents/shared_files/$(fileId)).data.ownerUid == request.auth.uid ||
+            isAdmin()
+          ))
+        );
+
+        allow list: if existing().visibility == 'vault' || (
+          isVerifiedUser() && existing().ownerUid == request.auth.uid
+        );
+
+        allow create: if isValidId(fileId) &&
+          isValidId(chunkId) &&
+          isValidFileChunk(incoming(), fileId) &&
+          incoming().createdAt == request.time &&
+          existsAfter(/databases/$(database)/documents/shared_files/$(fileId)) &&
+          getAfter(/databases/$(database)/documents/shared_files/$(fileId)).data.ownerUid == incoming().ownerUid &&
+          getAfter(/databases/$(database)/documents/shared_files/$(fileId)).data.visibility == incoming().visibility &&
+          incoming().index < getAfter(/databases/$(database)/documents/shared_files/$(fileId)).data.chunkCount && (
+            (isVerifiedUser() && incoming().ownerUid == request.auth.uid) ||
+            (
+              incoming().visibility == 'vault' &&
+              incoming().ownerUid.matches('^anon_[a-zA-Z0-9_\\-]{4,64}$')
+            )
+          );
+
+        allow update: if false;
+
+        allow delete: if isVerifiedUser() && isValidId(fileId) && isValidId(chunkId) && (
+          existing().ownerUid == request.auth.uid ||
+          get(/databases/$(database)/documents/shared_files/$(fileId)).data.ownerUid == request.auth.uid ||
+          isAdmin()
+        );
+      }
+    }
+
+    // Admin-only persisted moderation & partial block records
+    match /moderation_blocks/{blockId} {
+      allow get: if isAdmin() && isValidId(blockId);
+      allow list: if isVerifiedUser() && request.auth.token.email == 'bennettkkli11@gmail.com';
+      allow create: if isAdmin() &&
+        isValidId(blockId) &&
+        isValidModerationBlock(incoming(), blockId) &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(blockId) &&
+        isValidModerationBlock(incoming(), blockId) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(blockId);
+    }
+
+    // Admin-only web traffic audit records (grouped/sorted by day)
+    match /web_traffic/{eventId} {
+      allow get: if isAdmin() && isValidId(eventId);
+      allow list: if isVerifiedUser() && request.auth.token.email == 'bennettkkli11@gmail.com';
+      allow create: if isAdmin() &&
+        isValidId(eventId) &&
+        isValidWebTrafficLog(incoming(), eventId) &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(eventId) &&
+        isValidWebTrafficLog(incoming(), eventId) &&
+        incoming().id == existing().id &&
+        incoming().timestampMs == existing().timestampMs &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+  }
+}

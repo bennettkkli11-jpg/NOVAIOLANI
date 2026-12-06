@@ -1,0 +1,8 @@
+{
+  "name": "NovaOS - Web Desktop Operating System",
+  "description": "A full-featured web desktop operating system with Word Processor, Slides, Spreadsheets, Web Browser, Code Studio IDE, and App Store.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
